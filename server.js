@@ -76,13 +76,15 @@ async function boot() {
 
   // Start server
   const PORT = process.env.PORT || 3000;
-  server.listen(PORT, () => {
+  
+  // FIXED: Added '0.0.0.0' so Railway can route traffic to your container
+  server.listen(PORT, '0.0.0.0', () => {
     console.log(`
   ╔═══════════════════════════════════════════╗
   ║                                           ║
-  ║   🚗  ShareAuto Server Running!           ║
+  ║    🚗  ShareAuto Server Running!          ║
   ║                                           ║
-  ║   Main App:  http://localhost:${PORT}         ║
+  ║   Main App:  http://localhost:${PORT}      ║
   ║   Admin:     http://localhost:${PORT}/admin    ║
   ║                                           ║
   ║   Admin Login:                            ║
